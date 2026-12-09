@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Чек № {{ invoice_id }}</title>
+  <style>
+    @font-face { font-family: "DejaVu Sans"; src: url("../assets/fonts/DejaVuSans.ttf"); }
+    @page { size: A4; margin: 22mm 21mm; }
+    body { color: #192d3a; font: 11pt/1.45 "DejaVu Sans", Roboto, Arial, sans-serif; }
+    h1 { font-size: 25pt; margin: 0 0 8mm; }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+    th, td { padding: 3mm 2.5mm; text-align: left; }
+    th { background: #e7eff3; }
+    td { border-bottom: 1px solid #d4dfe4; overflow-wrap: break-word; }
+    tr { break-inside: avoid; }
+    .number { width: 16%; text-align: right; }
+    .total { text-align: right; font-size: 14pt; margin-top: 6mm; break-inside: avoid; }
+  </style>
+</head>
+<body>
+  <h1>Чек № {{ invoice_id }}</h1>
+  <table>
+    <thead><tr>
+      <th scope="col">Товар</th><th scope="col" class="number">Цена, ₽</th>
+      <th scope="col" class="number">Кол-во</th><th scope="col" class="number">Сумма, ₽</th>
+    </tr></thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.product }}</td><td class="number">{{ item.price }}</td>
+        <td class="number">{{ item.qty }}</td><td class="number">{{ item.line_total }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="total"><strong>Итого {{ total }} ₽</strong></p>
+</body>
+</html>

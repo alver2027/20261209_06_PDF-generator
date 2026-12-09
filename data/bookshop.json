@@ -1,0 +1,6 @@
+[
+  {"invoice_id": "BK-001", "product": "Сборник задач", "price": 540.00, "qty": 1},
+  {"invoice_id": "BK-001", "product": "Закладка", "price": 55.50, "qty": 2},
+  {"invoice_id": "BK-002", "product": "Атлас", "price": 875.50, "qty": 1},
+  {"invoice_id": "BK-002", "product": "Подарочный пакет", "price": 59.90, "qty": 1}
+]
